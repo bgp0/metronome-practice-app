@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TempoLab — Metronome &amp; Practice Timer</title>
+<meta name="description" content="A responsive browser metronome with tap tempo, time signatures, accent beats, tempo presets and a practice timer. Built with HTML, CSS and vanilla JavaScript.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">♪</span> TempoLab</div>
+  <p class="tagline">Find your tempo. Keep your time.</p>
+</header>
+
+<main class="layout">
+  <section class="card metronome" aria-label="Metronome">
+    <div class="beat-row" id="beatRow" aria-label="Beat indicator"></div>
+
+    <div class="bpm-display">
+      <button class="step" id="bpmDown" aria-label="Decrease tempo">−</button>
+      <div class="bpm-center">
+        <div class="bpm-value"><span id="bpmValue">96</span><span class="bpm-unit">BPM</span></div>
+        <div class="tempo-name" id="tempoName">Andante</div>
+      </div>
+      <button class="step" id="bpmUp" aria-label="Increase tempo">+</button>
+    </div>
+
+    <input type="range" id="bpmSlider" min="40" max="208" value="96" aria-label="Tempo in beats per minute">
+    <div class="slider-scale"><span>40</span><span>208</span></div>
+
+    <div class="controls">
+      <button class="primary" id="playBtn">▶ Start</button>
+      <button id="tapBtn">Tap tempo</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>Space</kbd> start/stop · <kbd>←</kbd><kbd>→</kbd> tempo · <kbd>T</kbd> tap</p>
+
+    <div class="field-grid">
+      <label>Time signature
+        <select id="timeSig">
+          <option value="2">2/4</option>
+          <option value="3">3/4</option>
+          <option value="4" selected>4/4</option>
+          <option value="6">6/8</option>
+        </select>
+      </label>
+      <label>Volume
+        <input type="range" id="volume" min="0" max="100" value="70">
+      </label>
+      <label class="check"><input type="checkbox" id="accent" checked> Accent first beat</label>
+      <label class="check"><input type="checkbox" id="sound" checked> Click sound</label>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card" aria-label="Tempo presets">
+      <h2>Tempo markings</h2>
+      <div class="presets" id="presets"></div>
+    </section>
+
+    <section class="card" aria-label="Practice session">
+      <h2>Practice session</h2>
+      <div class="stats">
+        <div><strong id="statBeats">0</strong><span>beats</span></div>
+        <div><strong id="statBars">0</strong><span>bars</span></div>
+        <div><strong id="statTime">0:00</strong><span>elapsed</span></div>
+      </div>
+      <label class="goal-label">Session goal (minutes)
+        <input type="number" id="goalMinutes" min="1" max="120" value="10">
+      </label>
+      <div class="progress" role="progressbar" aria-label="Session goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBarWrap">
+        <div class="progress-fill" id="goalFill"></div>
+      </div>
+      <p class="goal-note" id="goalNote">Press start — the timer counts only while the metronome runs.</p>
+      <button id="resetStats">Reset session</button>
+    </section>
+  </aside>
+</main>
+
+<footer>TempoLab is a practice tool demo — no audio leaves your browser; the click is synthesized with the Web Audio API.</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
